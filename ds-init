@@ -11,7 +11,7 @@ class DsInit {
     private $api_key;
     private $model = 'deepseek-chat';
 
-    // 1. Конструкт
+    ### 1 ### Конструкт
     public function __construct() {
         $this->api_key = get_option('deepseek_api_key', '');
 
@@ -27,13 +27,13 @@ class DsInit {
 
     
 
-    // 3. Настройки
+    ### 2 ### Sett
     public function register_settings() {
         register_setting('deepseek_options', 'deepseek_api_key');
         register_setting('deepseek_options', 'deepseek_model');
     }
 
-    // 4. Меню админки (полностью ваше)
+    ### 3 ### Admin menu
     public function add_admin_menu() {
         add_options_page(
             'DeepSeek Settings',
@@ -44,7 +44,7 @@ class DsInit {
         );
     }
 
-    // 5. Настройки
+    ### 4 ### Sett
     public function render_settings_page() {
         ?>
         <div class="wrap">
@@ -75,7 +75,7 @@ class DsInit {
         <?php
     }
 
-    // 6. Метабокс (ваш код)
+    ### 5 ### Meta Box
     public function add_meta_box() {
         add_meta_box(
             'deepseek_meta',
@@ -87,7 +87,7 @@ class DsInit {
         );
     }
 
-    // 7. Отображение метабокса (без правок)
+    ### 6 ### Render Meta Box
     public function render_meta_box($post) {
         wp_nonce_field('deepseek_meta_action', 'deepseek_meta_nonce');
         $prompt = get_post_meta($post->ID, '_deepseek_prompt', true);
@@ -99,7 +99,7 @@ class DsInit {
         <?php
     }
 
-    // 8. Сохранение метаданных (как у вас)
+   ### 7 ### Save Meta
     public function save_meta_data($post_id) {
         if (!isset($_POST['deepseek_meta_nonce']) || 
             !wp_verify_nonce($_POST['deepseek_meta_nonce'], 'deepseek_meta_action')) {
@@ -119,8 +119,8 @@ class DsInit {
         }
     }
 
-    // 9. Кнопка обработки (ваш оригинальный JS-код)
-    public function add_process_button() {
+    ### 8 ### Buttons
+    public function add_buttons() {
         global $post;
         if ($post && $post->post_type === 'post') {
             ?>
@@ -176,7 +176,7 @@ class DsInit {
         }
     }
 
-    // 10. AJAX обработчик (ваш код без изменений)
+    ### 9 ### Ajax
     public function ajax_handler() {
         try {
             check_ajax_referer('deepseek_process_' . intval($_POST['post_id']), 'nonce');
@@ -219,7 +219,7 @@ class DsInit {
         }
     }
 
-    // 11. call_api метод (ваш оригинал)
+    ### 10 ### Api
     private function call_api($content, $prompt) {
         $request_data = [
             'model' => $this->model,
@@ -262,13 +262,13 @@ class DsInit {
         return $body['choices'][0]['message']['content'];
     }
 
-    // 2. Логгинг
+    ### 11 ### Log
     private function setup_logging() {
         if (!file_exists(WP_CONTENT_DIR.'/debug')) {
             mkdir(WP_CONTENT_DIR.'/debug', 0755);
         }
     }
-  // 12. Логгинг
+  ### 12 ### Log
     private function log($message) {
         $log_file = WP_CONTENT_DIR.'/debug/deepseek.log';
         $timestamp = current_time('mysql');
